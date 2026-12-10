@@ -1,1 +1,24 @@
 # HousingAnalyzer
+
+# Display data
+
+important:
+REF_DATE                     Observation date (YYYY-MM)
+GEO                          Geographic area
+DGUID                        Geographic identifier
+New housing price indexes    Type of housing price index (housing price index is percent change in avg price, types differentiate between the price of land and the actual house architecture)
+UOM                          Unit of measurement
+UOM_ID                       Unit of measurement ID
+VALUE                        Actual housing price index value
+STATUS                       Data status/quality indicator (E means possible inaccurate)
+
+maybe?
+DECIMALS                     Number of decimal places to display
+COORDINATE                   Identifier for the series' dimensions (identifies combination of values for that row. ex. 1.1 means geo value 1, index val 1)
+SCALAR_FACTOR                Scaling factor applied to value
+SCALAR_ID                    Scaling factor ID
+
+not sure / useless
+VECTOR                       Unique identifier for the data series
+SYMBOL                       Additional data symbol
+TERMINATED                   Indicates whether the series has terminated
