@@ -2,18 +2,29 @@
 from sqlalchemy import create_engine, text
 import pandas as pd
 from transform import transformed_db
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # loads .env into os.environ
+
+db_url = os.environ["DATABASE_URL"]
+engine = create_engine(db_url, echo=False)
 
 df = transformed_db()
 
-engine = create_engine('sqlite://', echo=False)
 
-df.to_sql(name="housing", con=engine, if_exists="replace")
+df.to_sql(
+    name="housing", 
+    con=engine, 
+    if_exists="append", 
+    index=false
+)
 
 #display database data
 with engine.connect() as conn:
-    df = pd.read_sql(
+    df_text = pd.read_sql(
         text("SELECT * FROM housing LIMIT 10"),
         conn
     )
 
-    print(df.to_string(index=False))
+    print(df_text.to_string(index=False))
