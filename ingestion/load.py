@@ -10,21 +10,21 @@ load_dotenv()  # loads .env into os.environ
 db_url = os.environ["DATABASE_URL"]
 engine = create_engine(db_url, echo=False)
 
-df = transformed_db()
+def load_db():
+    df = transformed_db()
 
-
-df.to_sql(
-    name="housing", 
-    con=engine, 
-    if_exists="append", 
-    index=false
-)
-
-#display database data
-with engine.connect() as conn:
-    df_text = pd.read_sql(
-        text("SELECT * FROM housing LIMIT 10"),
-        conn
+    df.to_sql(
+        name="housing", 
+        con=engine, 
+        if_exists="append", 
+        index=false
     )
 
-    print(df_text.to_string(index=False))
+    #display database data
+    with engine.connect() as conn:
+        df_text = pd.read_sql(
+            text("SELECT * FROM housing LIMIT 10"),
+            conn
+        )
+
+        print(df_text.to_string(index=False))
