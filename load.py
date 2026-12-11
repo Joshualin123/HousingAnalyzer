@@ -4,12 +4,14 @@ import pandas as pd
 from transform import transformed_db
 import os
 from dotenv import load_dotenv
+from prefect import flow
 
 load_dotenv()  # loads .env into os.environ
 
 db_url = os.environ["DATABASE_URL"]
-engine = create_engine(db_url, echo=False)
+engine = create_engine(db_url)
 
+@flow
 def load_db():
     df = transformed_db()
 
