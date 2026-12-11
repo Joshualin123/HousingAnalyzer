@@ -1,6 +1,9 @@
+import os
+
+from dotenv import load_dotenv
 from prefect import flow
 
-# Packages the managed worker installs before the flow runs.
+# Dependencies
 DEPS = [
     "pandas==3.1.2",
     "requests==2.34.2",
@@ -11,11 +14,16 @@ DEPS = [
 ]
 
 if __name__ == "__main__":
+    load_dotenv()  # load .env into os.environ
+
     flow.from_source(
         source="https://github.com/Joshualin123/HousingAnalyzer.git",
         entrypoint="load.py:load_db",
     ).deploy(
         name="HousingAnalyzer",
         work_pool_name="my-managed-pool",
-        job_variables={"pip_packages": DEPS},
+        job_variables={
+            "pip_packages": DEPS,
+            "env": {"DATABASE_URL": os.environ["DATABASE_URL"]},
+        },
     )
