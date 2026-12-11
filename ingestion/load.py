@@ -17,7 +17,7 @@ def load_db():
         name="housing", 
         con=engine, 
         if_exists="append", 
-        index=false
+        index=False
     )
 
     #display database data
