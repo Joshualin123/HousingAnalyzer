@@ -11,25 +11,35 @@ load_dotenv()  # loads .env into os.environ
 db_url = os.environ["DATABASE_URL"]
 engine = create_engine(db_url)
 
+print("starting load.py...")
+
 @flow
 def load_db():
-    df = transformed_db()
+    dfs = transformed_db()
 
-    df.to_sql(
-        name="housing", 
-        con=engine, 
-        if_exists="append", 
-        index=False
-    )
+    for pid, data in dfs.items():
+        
+        df = data["df"]
+        name = data["name"]
 
-    #display database data
-    with engine.connect() as conn:
-        df_text = pd.read_sql(
-            text("SELECT * FROM housing LIMIT 10"),
-            conn
+        print("Loading table ", name)
+
+        df.to_sql(
+            name=name, 
+            con=engine, 
+            if_exists="replace", 
+            index=False,
+            chunksize=10000
         )
 
-        print(df_text.to_string(index=False))
+        #display database data
+        with engine.connect() as conn:
+            df_text = pd.read_sql(
+                text(f'SELECT * FROM "{name}" LIMIT 5'),
+                conn
+            )
+
+            print(df_text.to_string(index=False))
 
 if __name__ == "__main__":
     load_db()

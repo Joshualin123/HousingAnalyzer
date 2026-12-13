@@ -2,6 +2,16 @@
 
 # Display data
 
+# table_ids:
+"18100205": housing indexes, daily
+"34100066": building permits, monthly
+"34100156": housing starts, monthly
+"17100009": population estimates, quarterly
+"34100145": mortgage rates, monthly
+"14100287": average rent, yearly
+"34100133": labour force stats, monthly
+"98100061": household income
+
 important:
 REF_DATE                     Observation date (YYYY-MM)
 GEO                          Geographic area
