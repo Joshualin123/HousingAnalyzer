@@ -3,14 +3,14 @@
 # Display data
 
 # table_ids:
-"18100205": housing indexes, daily
+"18100205": housing indexes, monthly
 "34100066": building permits, monthly
 "34100156": housing starts, monthly
 "17100009": population estimates, quarterly
 "34100145": mortgage rates, monthly
-"14100287": average rent, yearly
-"34100133": labour force stats, monthly
-"98100061": household income
+"14100287": labour force stats, monthly
+"34100133": average rent, yearly
+"98100061": household income, occasionally
 
 important:
 REF_DATE                     Observation date (YYYY-MM)

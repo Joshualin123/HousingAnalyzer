@@ -1,10 +1,21 @@
 import pandas as pd
 from extract import download_db
 
+TABLE_NAMES = {
+    "18100205": "housing_price_index",
+    "34100066": "building_permit",
+    "34100156": "housing_start",
+    "17100009": "population_estimate",
+    "34100145": "mortgage_rate",
+    "14100287": "labour_force",
+    "34100133": "average_rent",
+    "98100061": "household_income",
+}
+
 def transformed_db():
 
     print("transforming data...")
-    
+
     dfs = download_db()
 
     for pid, data in dfs.items():
@@ -16,27 +27,6 @@ def transformed_db():
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
-            dfs[pid] = df
-
-        if pid == "34100066": 
-            dfs[pid]["name"] = "building_permit"
-
-        if pid == "34100156":
-            dfs[pid]["name"] = "housing_start"
-            
-        if pid == "17100009":
-            dfs[pid]["name"] = "population_estimate"
-
-        if pid == "34100145":
-            dfs[pid]["name"] = "mortgage_rate"
-
-        if pid == "14100287":
-            dfs[pid]["name"] = "average_rent"
-
-        if pid == "34100133":
-            dfs[pid]["name"] = "labour_force"
-
-        if pid == "98100061":
-            dfs[pid]["name"] = "household_income"
+        dfs[pid] = {"df": df, "name": TABLE_NAMES[pid]}
 
     return dfs

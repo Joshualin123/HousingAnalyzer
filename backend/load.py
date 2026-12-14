@@ -22,15 +22,20 @@ def load_db():
         df = data["df"]
         name = data["name"]
 
-        print("Loading table ", name)
+        print(f"Dataset: {name}")
+        print(f"Rows: {len(df):,}")
+        print(f"Columns: {len(df.columns)}")
+        print(f"Memory: {df.memory_usage(deep=True).sum() / 1024**2:.2f} MB")
+        print(df.dtypes)
 
-        df.to_sql(
-            name=name, 
-            con=engine, 
-            if_exists="replace", 
-            index=False,
-            chunksize=10000
-        )
+        with engine.begin() as conn:
+            df.to_sql(
+                name=name, 
+                con=engine, 
+                if_exists="replace", 
+                index=False,
+                chunksize=1000
+            )
 
         #display database data
         with engine.connect() as conn:

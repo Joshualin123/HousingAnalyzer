@@ -11,11 +11,11 @@ def download_db():
 
     table_ids = [
         "18100205",
-        #"34100066", #this one is 400mb, singlehandedly makes the download take forever
+        #"34100066", #this one is 400mb(?)
         "34100156",
         "17100009",
         "34100145",
-        "14100287",
+        #"14100287", #this one is 1.2gb unpacked
         "34100133",
         "98100061"
     ]
@@ -46,10 +46,10 @@ def download_db():
 
             # Read CSV into pandas
             with archive.open(csv_file) as file:
-                df = pd.read_csv(file)
+                df = pd.read_csv(file, low_memory=False)
                 print("reading ", pid, " into pandas...")
         
         dfs[pid] = {"df": df}
-        print("table ", pid, "extracted")
+        print("table ", pid, " extracted")
 
     return dfs
