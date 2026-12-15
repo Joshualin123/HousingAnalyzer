@@ -23,8 +23,6 @@ def download_db():
     for pid in table_ids:
         url = f"https://www150.statcan.gc.ca/t1/wds/rest/getFullTableDownloadCSV/{pid}/en"
 
-        response = requests.get(url)
-        response.raise_for_status()
         # Get download URL
         response = requests.get(url)
         response.raise_for_status()

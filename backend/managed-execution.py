@@ -18,7 +18,7 @@ if __name__ == "__main__":
 
     flow.from_source(
         source="https://github.com/Joshualin123/HousingAnalyzer.git",
-        entrypoint="backend/load.py:load_db",
+        entrypoint="./load.py:load_db",
     ).deploy(
         name="HousingAnalyzer",
         work_pool_name="my-managed-pool",

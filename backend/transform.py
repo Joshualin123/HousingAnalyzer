@@ -3,13 +3,12 @@ from extract import download_db
 
 TABLE_NAMES = {
     "18100205": "housing_price_index",
-    "34100066": "building_permit",
+    "34100066": "building_permit", #skipped
     "34100156": "housing_start",
     "17100009": "population_estimate",
     "34100145": "mortgage_rate",
-    "14100287": "labour_force",
+    "14100287": "labour_force", #skipped
     "34100133": "average_rent",
-    "98100061": "household_income",
 }
 
 def transformed_db():
@@ -23,7 +22,27 @@ def transformed_db():
 
         if pid == "18100205":
             df = df.rename(columns={"New housing price indexes": "idx_type"})
-            df = df.drop(columns={"VECTOR", "TERMINATED", "DECIMALS", "UOM", "UOM_ID", "SYMBOL", "DGUID"})
+            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID"})
+            df = df.dropna(subset=["VALUE"]) #drop NaN value rows
+            df = df[df["STATUS"] != "E"] #drop inaccurate rows
+
+        if pid == "34100156":
+            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID"})
+            df = df.dropna(subset=["VALUE"]) #drop NaN value rows
+            df = df[df["STATUS"] != "E"] #drop inaccurate rows
+
+        if pid == "17100009":
+            df = df.drop(columns={"DGUID", "UOM_ID", "UOM", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED"})
+            df = df.dropna(subset=["VALUE"]) #drop NaN value rows
+            df = df[df["STATUS"] != "E"] #drop inaccurate rows
+
+        if pid == "34100145":
+            df = df.drop(columns={"DGUID", "UOM_ID", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED"})
+            df = df.dropna(subset=["VALUE"]) #drop NaN value rows
+            df = df[df["STATUS"] != "E"] #drop inaccurate rows
+
+        if pid == "34100133":
+            df = df.drop(columns={"DGUID", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
