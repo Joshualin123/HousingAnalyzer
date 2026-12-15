@@ -8,13 +8,14 @@ from prefect import flow
 
 load_dotenv()  # loads .env into os.environ
 
-db_url = os.environ["DATABASE_URL"]
-engine = create_engine(db_url)
-
-print("starting load.py...")
-
 @flow
 def load_db():
+    
+    print("starting load.py...")
+
+    db_url = os.environ["DATABASE_URL"]
+    engine = create_engine(db_url)
+
     dfs = transformed_db()
 
     for pid, data in dfs.items():
@@ -31,7 +32,7 @@ def load_db():
         with engine.begin() as conn:
             df.to_sql(
                 name=name, 
-                con=engine, 
+                con=conn, 
                 if_exists="replace", 
                 index=False,
                 chunksize=1000
