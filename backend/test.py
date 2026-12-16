@@ -391,6 +391,5 @@ def test_valid_load(
     assert mock_to_sql.call_count == 5
     assert mock_read_sql.call_count == 5
 
-
 if __name__ == "__main__":
     unittest.main()

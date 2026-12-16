@@ -17,7 +17,6 @@ def download_db():
         "34100145",
         #"14100287", #this one is 1.2gb unpacked
         "34100133",
-        "98100061"
     ]
 
     for pid in table_ids:
