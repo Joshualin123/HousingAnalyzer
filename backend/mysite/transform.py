@@ -20,29 +20,29 @@ def transformed_db():
     for pid, data in dfs.items():
         df = data["df"]
 
-        if pid == "18100205":
+        if pid == "18100205": # housing_price_index
             df = df.rename(columns={"New housing price indexes": "idx_type"})
-            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID"})
+            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID", "COORDINATE", "SCALAR_FACTOR", "SCALAR_ID"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
-        if pid == "34100156":
-            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID"})
+        if pid == "34100156": # housing_start
+            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID", "COORDINATE", "SCALAR_ID"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
-        if pid == "17100009":
-            df = df.drop(columns={"DGUID", "UOM_ID", "UOM", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED"})
+        if pid == "17100009": # population_estimate
+            df = df.drop(columns={"DGUID", "UOM_ID", "UOM", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED", "SCALAR_FACTOR", "SCALAR_ID"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
-        if pid == "34100145":
-            df = df.drop(columns={"DGUID", "UOM_ID", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED"})
+        if pid == "34100145": # mortgage_rate
+            df = df.drop(columns={"DGUID", "UOM_ID", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED", "SCALAR_FACTOR", "SCALAR_ID"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
-        if pid == "34100133":
-            df = df.drop(columns={"DGUID", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED"})
+        if pid == "34100133": # average_rent
+            df = df.drop(columns={"DGUID", "VECTOR", "COORDINATE", "SYMBOL", "TERMINATED", "SCALAR_FACTOR", "SCALAR_ID"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 

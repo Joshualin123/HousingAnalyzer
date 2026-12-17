@@ -21,4 +21,7 @@ from mysite import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('views/test/', views.test),
+    path('get_csrf/', views.get_csrf),
+    path('views/get_housing/', views.get_housing),
+    path('views/get_housing_geo/', views.get_housing_geo)
 ]
