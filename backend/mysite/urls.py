@@ -20,8 +20,11 @@ from mysite import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('views/test/', views.test),
-    path('get_csrf/', views.get_csrf),
-    path('views/get_housing/', views.get_housing),
-    path('views/get_housing_geo/', views.get_housing_geo)
+    path('get_csrf/', views.get_csrf, name='get_csrf'),
+    path('views/get_housing_idx/', views.get_housing_idx, name='get_housing_idx'),
+    path('views/get_housing_idx_geo/', views.get_housing_idx_geo, name='get_housing_idx_geo'),
+    path('views/get_housing_idx_type/', views.get_housing_idx_type, name='get_housing_idx_type'),
+    path('views/get_housing_start/', views.get_housing_start, name='get_housing_start'),
+    path('views/get_housing_start_geo/', views.get_housing_start_geo, name='get_housing_start_geo'),
+    path('views/get_housing_start_type/', views.get_housing_start_type, name='get_housing_start_type'),
 ]

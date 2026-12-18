@@ -1,3 +1,22 @@
+export function Spinner() {
+  return (
+    <div
+      aria-label="Loading"
+      role="status"
+      style={{
+        width: "40px",
+        height: "40px",
+        border: "4px solid #dbe3ee",
+        borderTop: "4px solid #2563eb",
+        borderRadius: "50%",
+        animation: "ha-spin 0.9s linear infinite",
+      }}
+    >
+      <style>{`@keyframes ha-spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  );
+}
+
 export default function Loading() {
   return (
     <div
@@ -7,21 +26,13 @@ export default function Loading() {
         alignItems: "center",
         justifyContent: "center",
         minHeight: "100vh",
-        gap: "12px",
+        gap: "14px",
+        color: "#475569",
+        fontFamily: "Arial, Helvetica, sans-serif",
       }}
     >
-      <div
-        style={{
-          width: "40px",
-          height: "40px",
-          border: "4px solid #d1d5db",
-          borderTop: "4px solid #2563eb",
-          borderRadius: "50%",
-          animation: "spin 1s linear infinite",
-        }}
-      />
-      <p>Loading...</p>
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      <Spinner />
+      <p style={{ margin: 0 }}>Loading...</p>
     </div>
   );
 }

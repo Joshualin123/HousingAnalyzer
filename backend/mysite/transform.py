@@ -27,7 +27,7 @@ def transformed_db():
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
         if pid == "34100156": # housing_start
-            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID", "COORDINATE", "SCALAR_ID"})
+            df = df.drop(columns={"VECTOR", "TERMINATED", "UOM", "UOM_ID", "SYMBOL", "DGUID", "COORDINATE", "SCALAR_FACTOR", "SCALAR_ID"})
             df = df.dropna(subset=["VALUE"]) #drop NaN value rows
             df = df[df["STATUS"] != "E"] #drop inaccurate rows
 
